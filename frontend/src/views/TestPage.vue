@@ -298,6 +298,9 @@ const submitTest = async () => {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
+        // ВАЖНО: Отправляем ФИО и Группу для сохранения в БД
+        fullname: formData.fullname,
+        group: formData.group,
         question1: formData.question1,
         question2: formData.question2,
         question3: formData.question3

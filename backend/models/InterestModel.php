@@ -1,102 +1,52 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Models;
 
 class InterestModel
 {
-    public const CATEGORIES = [
-        [
-            'id' => 'hobby',
-            'title' => 'Мое хобби',
-            'description' => 'Программирование - это не только моя будущая профессия, но и настоящее увлечение. В свободное время люблю:',
-            'interests' => [
-                ['name' => 'Разработка pet-проектов', 'description' => 'Разрабатывать pet-проекты на JavaScript и Python'],
-                ['name' => 'Изучение нового', 'description' => 'Изучать новые фреймворки и библиотеки'],
-                ['name' => 'Чтение документации', 'description' => 'Читать техническую литературу и документацию'],
-            ],
+    /**
+     * Единый массив с данными интересов.
+     * Ключи: music, games, films.
+     * Значения: массивы строк с HTML-разметкой.
+     */
+    public const DATA = [
+        'music' => [
+            '<strong>"Mili"</strong> — Iron Lotus',
+            '<strong>"Mili"</strong> — Children of city',
+            '<strong>"PALC"</strong> — Чердак',
+            '<strong>"pyrokinesis"</strong> — В городе где гаснут фонари',
+            '<strong>"Заточка"</strong> — Этажи'
         ],
-        [
-            'id' => 'books',
-            'title' => 'Любимые книги',
-            'description' => 'В литературе предпочитаю научную фантастику и техническую литературу:',
-            'interests' => [
-                ['name' => 'Грокаем алгоритмы', 'description' => 'Адитья Бхаргава'],
-                ['name' => 'Чистый код', 'description' => 'Роберт Мартин'],
-                ['name' => 'Пикник на обочине', 'description' => 'Братья Стругацкие'],
-                ['name' => 'Похоже, я доигрался', 'description' => 'Николай Новиков'],
-            ],
+        'games' => [
+            '<strong>Terraria</strong> — Самая контенгионаполненная игра песочница которую перепроходил несколько раз.',
+            '<strong>Limbus Company</strong> — Игра с крайне необычной реализацией и подходом к тому как можно было сделать пошаговую игру, одна из игр с уникальным опытом.',
+            '<strong>League of Legends</strong> — ЛоП в свое время пришлась мне игрой которая связала меня с моими нынешними интернет друзьями с которыми приятно проводить время и вне неё.',
+            '<strong>Sonic Riders: Zero Gravity</strong> — Игра детства в которую я играл ещё на Playstation 2 отзывается теплыми воспоминаниями о ней даже после нескольких перепрохождений на эмуляторах.',
+            '<strong>Lobotomy Corporation</strong> — Очередной уникальный игровой опыт, который потянет не каждый, но попробовать всегда можно из интереса.',
+            '<strong>Library of Ruina</strong> — Последний пройденный мною сингл проект, очень хорошо поставлены ОСТы и сюжет. Геймплей опять же может заставить попыхтеть на некоторых этапах, но сложность обычно вознаграждается хорошими впечатлениями по прохождению.',
+            '<strong>Dark Souls 1, 2, 3 или Elden Ring</strong> — Вопреки общим заблуждениям я заявляю, что игры не являются сложными номинально, просто игры в которых нужно попытаться делать что-либо больше одного раза прежде чем привыкнуть.'
         ],
-        [
-            'id' => 'music',
-            'title' => 'Любимая музыка',
-            'description' => 'Музыкальные предпочтения довольно разнообразны:',
-            'interests' => [
-                ['name' => 'Рок', 'description' => 'Three Days Grace, Linkin Park, Twenty One Pilots'],
-                ['name' => 'Металл', 'description' => 'Bring Me The Horizon, Five Finger Death Punch, Disturbed'],
-                ['name' => 'Эпическая оркестровая', 'description' => 'Two Steps From Hell, Audiomachine, Really Slow Motion'],
-            ],
-        ],
-        [
-            'id' => 'games',
-            'title' => 'Любимые игры',
-            'description' => 'Из игровых вселенных особенно выделяю:',
-            'interests' => [
-                ['name' => 'The Witcher 3: Wild Hunt', 'description' => 'за глубину сюжета'],
-                ['name' => 'Cyberpunk 2077', 'description' => 'за геймдизайн и юмор'],
-                ['name' => 'Baldur\'s Gate 3', 'description' => 'за сюжет и геймплей'],
-                ['name' => 'Sekiro: Shadow Die Twice', 'description' => 'для релаксации'],
-                ['name' => 'Hollow Knight', 'description' => 'за визуальную составляющую'],
-            ],
-        ],
-        [
-            'id' => 'sports',
-            'title' => 'Спорт и активность',
-            'description' => 'Стараюсь поддерживать физическую форму:',
-            'interests' => [
-                ['name' => 'Занятия в зале', 'description' => '2 раза в неделю'],
-                ['name' => 'Плавание', 'description' => 'в летний период'],
-                ['name' => 'Пешие походы', 'description' => 'в горы Крыма'],
-            ],
-        ],
+        'films' => [
+            '<strong>1+1/Неприкасаемые</strong> — Просто очень хорошая комедия.',
+            '<strong>Гарри Поттер</strong> — Очень хорошая серия фильмов.',
+            '<strong>Пила</strong> — Серия фильмов в которой помимо жестокости можно проследить философский мотив, но очень извращённый.'
+        ]
     ];
 
-    public function getAllCategories(): array
+    /**
+     * Возвращает весь массив данных
+     */
+    public function getAllData(): array
     {
-        return self::CATEGORIES;
+        return self::DATA;
     }
 
-    public function getCategoryById(string $id): ?array
+    /**
+     * Возвращает конкретную категорию по ID (music, games, films)
+     */
+    public function getDataById(string $id): ?array
     {
-        foreach (self::CATEGORIES as $category) {
-            if ($category['id'] === $id) {
-                return $category;
-            }
-        }
-        return null;
-    }
-
-    public function getCategoryIds(): array
-    {
-        $ids = [];
-        foreach (self::CATEGORIES as $category) {
-            $ids[] = $category['id'];
-        }
-        return $ids;
-    }
-
-    public function getCategoryCount(): int
-    {
-        return count(self::CATEGORIES);
-    }
-
-    public function getTotalInterestsCount(): int
-    {
-        $count = 0;
-        foreach (self::CATEGORIES as $category) {
-            $count += count($category['interests']);
-        }
-        return $count;
+        return self::DATA[$id] ?? null;
     }
 }

@@ -1,10 +1,12 @@
+version: '3.8'
+
 services:
   # Nginx - веб-сервер
   nginx:
     image: nginx:alpine
     container_name: lab8-nginx
     ports:
-      - "8080:80"
+      - "80:80"
     volumes:
       - ./backend:/var/www/html/backend
       - ./frontend/dist:/var/www/html/frontend
@@ -25,6 +27,43 @@ services:
     networks:
       - lab8-network
 
+  # База данных MySQL
+  db:
+    image: mysql:8.0
+    container_name: lr9_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: lr9_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - lab8-network
+
+  # Интерфейс phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: lr9_phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docker/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php # <--- ДОБАВИТЬ ЭТУ СТРОКУ
+    depends_on:
+      - db
+    networks:
+      - lab8-network
+
 networks:
   lab8-network:
     driver: bridge
+
+volumes:
+  db_data:

@@ -7,6 +7,8 @@ namespace Controllers;
 use Core\Controller;
 use Models\TestModel;
 use Validators\CustomFormValidation;
+use PDO;
+use PDOException;
 
 class TestController extends Controller
 {
@@ -76,6 +78,28 @@ class TestController extends Controller
         $results = $this->checkAnswers($data, $correctAnswers);
         $score = count(array_filter($results, fn($r) => $r === true));
         $total = count($correctAnswers);
+
+        // --- ЗАДАНИЕ 5: СОХРАНЕНИЕ РЕЗУЛЬТАТА В БД ---
+        try {
+            $dsn = 'mysql:host=db;dbname=lr9_db;charset=utf8mb4';
+            $pdo = new PDO($dsn, 'root', 'root');
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+            $sql = "INSERT INTO test_results (fullname, `group`, score, total, created_at) 
+                    VALUES (:fullname, :group, :score, :total, NOW())";
+            
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':fullname' => $data['fullname'] ?? 'Аноним',
+                ':group'    => $data['group'] ?? 'Не указана',
+                ':score'    => $score,
+                ':total'    => $total
+            ]);
+        } catch (PDOException $e) {
+            // Логируем ошибку, но не прерываем выполнение, чтобы пользователь увидел результат теста
+            error_log("Ошибка сохранения результата теста в БД: " . $e->getMessage());
+        }
+        // ---------------------------------------------
 
         $this->json(
             [

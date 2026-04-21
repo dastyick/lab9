@@ -20,9 +20,15 @@ class Router
                     'message' => 'PHP API для ЛР №8 работает',
                     'endpoints' => [
                         'GET  /album/photos      — получить список фотографий',
+                        'GET /table/content      — получить таблицу',
                         'GET  /interests/categories — получить список категорий интересов',
                         'POST /contact/send      — отправить контактную форму',
                         'POST /test/check        — проверить ответы на тест',
+                        'GET /guestbook/index   — получение списка',
+                        'POST /guestbook/store  — сохранение списка',
+                        'POST /guestbook/upload — аплоудит файл message.inc',
+                        'GET /testresults/index — получить содержимое таблицы результатов теста ',
+                        'GET /blog/importcsv — загрузиться из файла .csv формата'
                     ],
                 ],
                 JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES

@@ -5,6 +5,10 @@ import InterestsPage from '../views/InterestsPage.vue'
 import ContactPage from '../views/ContactPage.vue'
 import TestPage from '../views/TestPage.vue'
 import HistoryPage from '../views/HistoryPage.vue'
+import TablePage from '../views/TablePage.vue'
+import BlogPage from '../views/BlogPage.vue'
+import GuestBook from '../views/GuestbookPage.vue'
+import TestResults from '../views/TestResultsPage.vue'
 
 const routes = [
   {
@@ -16,6 +20,11 @@ const routes = [
     path: '/album',
     name: 'Album',
     component: AlbumPage
+  },
+  {
+  path: '/blog',
+  name: 'Blog',
+  component: BlogPage
   },
   {
     path: '/interests',
@@ -36,7 +45,23 @@ const routes = [
     path: '/history',
     name: 'History',
     component: HistoryPage
+  },
+  {
+  path: '/guestbook',
+  name: 'Guestbook',
+  component: GuestBook
+  },
+  {
+  path: '/testresults',
+  name: 'TestResults',
+  component: TestResults
+  },
+  {
+    path: '/table',
+    name: 'Table',
+    component: TablePage
   }
+
 ]
 
 const router = createRouter({

@@ -11,7 +11,9 @@ export const useHistoryStore = defineStore('history', () => {
     '/interests': 'Интересы',
     '/contact': 'Контакт',
     '/test': 'Тест',
-    '/history': 'История просмотра'
+    '/history': 'История просмотра',
+    '/table': 'Таблица',
+    '/blog': 'Блог' 
   }
 
   // Методы для работы с Cookies
